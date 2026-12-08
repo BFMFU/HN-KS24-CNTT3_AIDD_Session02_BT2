@@ -3,4 +3,7 @@ const tasks = [
   { id: 'T2', title: 'Họp nhóm', due: '2026-12-07', done: false },
   { id: 'T3', title: 'Duyệt giao diện', due: '2026-12-06', done: true },
 ];
-module.exports = { tasks };
+function markDone(list, id) {
+  return list.map(t => (t.id === id ? { ...t, done: true } : t));
+}
+module.exports = { tasks, markDone };
